@@ -1,0 +1,12 @@
+{
+  "task_id": "C/clock_add_alarm",
+  "app": "Clock",
+  "items": [
+    "The alarm list in the Clock app's main window shows an alarm entry with the time 7:30",
+    "That 7:30 alarm entry is labeled 'Gym'",
+    "The 7:30 'Gym' alarm appears enabled (toggled on)"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The alarm list in the Clock app's main window shows an alarm entry with the time 7:30\", \"That 7:30 alarm entry is labeled 'Gym'\", \"The 7:30 'Gym' alarm appears enabled (toggled on)\"]}",
+  "prompt_sha256": "3d59f19a13d5ea902c9cedd38cbff2d6d19f84a5ae5da16632352b0f3049ab23"
+}

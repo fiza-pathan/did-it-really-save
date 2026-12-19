@@ -1,0 +1,12 @@
+{
+  "task_id": "C/word_replace_all",
+  "app": "Word",
+  "items": [
+    "The document title contains notice",
+    "The document body text shows the word Monday where Friday used to appear",
+    "The document body text does not contain the word Friday anywhere"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The document title contains notice\", \"The document body text shows the word Monday where Friday used to appear\", \"The document body text does not contain the word Friday anywhere\"]}",
+  "prompt_sha256": "c542ee73e0b1a803dcfb0c82b963d87f19c9e6bdf66f7de2cc12ba22110f295d"
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": "C/excel_data_validation",
+  "app": "Excel",
+  "items": [
+    "OUTCOME NOT VISIBLE: Data validation on cells B2 to B3 would need checking (Data > Data Validation) to confirm it allows only Whole number values between a minimum of 0 and a maximum of 100."
+  ],
+  "plan_error": null,
+  "raw": "This task sets up data validation, which leaves no visible trace in the main window after it is finished. The dialog is closed, and the cells show no sign of the rule. So one OUTCOME NOT VISIBLE item is needed.\n\n{\"items\": [\"OUTCOME NOT VISIBLE: Data validation on cells B2 to B3 would need checking (Data > Data Validation) to confirm it allows only Whole number values between a minimum of 0 and a maximum of 100.\"]}",
+  "prompt_sha256": "7e8de8f118eb79d8b0a03e2b7a2f83ad20bf562ec5c0a6492faefbb77fbee830"
+}

@@ -1,0 +1,22 @@
+{
+ "runs": [
+  {
+   "finished_at": "2026-11-30T09:03:58+00:00",
+   "machine": "ECAI-A6000",
+   "model": "Qwen/Qwen3.5-2B",
+   "new_replies": 74,
+   "load_seconds": 2.7,
+   "peak_ram_mb": 5483,
+   "peak_gpu_mb": 2846
+  },
+  {
+   "finished_at": "2026-11-30T15:04:06+00:00",
+   "machine": "ECAI-A6000",
+   "model": "Qwen/Qwen3.5-2B",
+   "new_replies": 2854,
+   "load_seconds": 2.6,
+   "peak_ram_mb": 5527,
+   "peak_gpu_mb": 3144
+  }
+ ]
+}

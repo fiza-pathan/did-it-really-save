@@ -1,0 +1,10 @@
+{
+  "task_id": "C/browser_print_pdf",
+  "app": "Browser",
+  "items": [
+    "OUTCOME NOT VISIBLE: The contact page saved as a PDF named contact in the setc_work folder; this would need checking in the file system, since the browser window does not normally show it after saving."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"OUTCOME NOT VISIBLE: The contact page saved as a PDF named contact in the setc_work folder; this would need checking in the file system, since the browser window does not normally show it after saving.\"]}",
+  "prompt_sha256": "4654d31f15af1c19dc66183ec88c25e140e70fca41d87a837045d966b3c19fe3"
+}

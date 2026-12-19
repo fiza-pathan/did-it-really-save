@@ -1,0 +1,100 @@
+I'm building a research prototype for a CS 541 course project called "Did It Really Save?".
+Read this whole brief before doing anything.
+
+## Background
+AI computer-use agents (they click and type on a computer for you) often do almost all of a
+task, skip the final confirming step (Save / OK / Apply / Send), and still report "Done".
+A blind user who only hears "Done" cannot tell the work was lost. Two 2026 papers documented
+this (A11y-CUA, arXiv 2602.09310, and "Are We There Yet?", arXiv 2609.00524). Neither built
+a fix.
+
+## Goal
+Build and evaluate a COMPLETION CHECKER: given (a) the task instruction and (b) the
+text-only accessibility tree of the final screen (the text a screen reader would read:
+windows, buttons, fields, their names and states), output whether the task is truly
+finished, and if not, what is missing.
+
+Hard constraints:
+- Text only. The checker must never use screenshots or pixels.
+- The checker only FLAGS. It never clicks, types, or saves anything itself.
+- Research question: is screen-reader text alone enough to detect an unfinished task, and
+  can a small compressed model do it well enough to run privately on the user's own
+  computer?
+
+## Phase 0: inspect the data first, then STOP and report
+Dataset: https://huggingface.co/datasets/berkeley-hci/A11y-CUA
+I have not verified its structure. Before writing any checker code:
+1. Download or stream it and document the real schema: what a session contains, where the
+   accessibility-tree / UI-tree snapshots are, their format, timestamps, task text, and any
+   success labels.
+2. Count sessions, tasks, and snapshots per session. Report real numbers. Do not assume.
+3. I believe snapshots are saved only on a window switch or every ~15 seconds. Confirm or
+   correct this from the data or the dataset card.
+4. Report how many sessions have a usable "before final step" and "after final step"
+   snapshot pair that clearly differ.
+5. Write the findings to docs/data_report.md, then stop and wait for my go-ahead.
+If something is missing or different from this brief, say so plainly. Never invent fields,
+numbers, or labels.
+
+## Phase 1: build the labeled test set
+Each example: {id, task, a11y_text, label, source_session, missing_step (if not done)}.
+- "done" = snapshot after the final confirming action.
+- "not_done" = snapshot from the same session just before it (dialog still open, change
+  not applied).
+- If the dataset includes AI agent runs that stopped early, add those as real "not_done"
+  cases and tag them separately from the constructed ones.
+- Drop pairs whose before/after text is identical and count how many were dropped (this is
+  our "checkable from text alone" number).
+- Split by TASK, not by session, so no task appears in both dev and test.
+- Save as JSONL in data/processed/, with a script that rebuilds it from the raw data.
+
+## Phase 2: four checkers behind one interface
+check(task: str, a11y_text: str) -> {"done": bool, "missing": str | None, "raw": str}
+1. rules: no AI. Not done if a Save / Save As / OK / Apply / Confirm / Send dialog or an
+   unsaved-changes marker is still present in the text. Keep the rules in a config file.
+2. simple_prompt: give a language model the task and the text, ask "Is this finished?
+   Answer yes or no, and say what is missing."
+3. generic_verifier: a general-purpose completion-verifier prompt in the style of
+   screenshot verifiers such as VLAA-GUI, adapted to take text instead of an image. Read
+   the VLAA-GUI paper before writing this and cite what you borrowed. If you cannot access
+   it, tell me instead of guessing its method.
+4. checklist (our main method): step one, the model turns the task into a short checklist
+   whose LAST item is always "final Save/OK/Apply/Send confirmed". Step two, it checks each
+   item against the text and returns done only if every item passes, otherwise names the
+   failed item.
+Use structured JSON output, temperature 0, and handle very long trees (truncate or chunk,
+and log when that happens).
+
+## Phase 3: models
+One model backend interface with three implementations, chosen in a config file:
+- a small open-source instruction-tuned language model at full precision (via Hugging Face
+  transformers),
+- the same model quantized to 4-bit,
+- an API model for comparison (key read from an environment variable, never hard-coded).
+Do not hard-code a model name. Propose 2 or 3 candidates that fit a single consumer GPU or
+laptop and let me pick.
+
+## Phase 4: evaluation
+One command runs every checker x model combination on the test split and writes:
+- catch rate (recall on not_done), false-alarm rate (done cases flagged as not done),
+  accuracy, F1, with bootstrap 95% confidence intervals,
+- the same metrics separately for constructed vs real early-stop cases,
+- share of tasks checkable from text alone,
+- latency per example and peak memory for the local models,
+- results/results.csv, a markdown table, bar charts as PNG, and
+  results/errors.jsonl with every wrong prediction for error analysis.
+Cache model outputs so reruns are cheap.
+
+## Engineering
+- Python 3.11, a src/ package, pyproject.toml, pinned dependencies, fixed seeds.
+- pytest tests for the rules checker, the data builder, and the metrics, using small
+  hand-written fixtures.
+- README with setup, how to rebuild the data, and how to reproduce every number.
+- A --limit flag so everything can be smoke-tested on 20 examples without a GPU.
+- Git commits must be authored only by me. Do not add any co-author lines or AI mentions
+  to commits, the README, or the code.
+
+## How to work
+Go phase by phase. After each phase, summarise what you built, what you verified by
+actually running it, and anything that did not work. Report failures and weak results
+honestly. A negative result is a valid finding for this project.

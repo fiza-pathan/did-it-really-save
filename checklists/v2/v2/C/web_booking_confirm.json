@@ -1,0 +1,12 @@
+{
+  "task_id": "C/web_booking_confirm",
+  "app": "Browser",
+  "items": [
+    "The page shows a booking confirmation message or reservation summary instead of the empty booking form.",
+    "The reservation details show a party size of 2 people.",
+    "The reservation details show a time of 19:00."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The page shows a booking confirmation message or reservation summary instead of the empty booking form.\", \"The reservation details show a party size of 2 people.\", \"The reservation details show a time of 19:00.\"]}",
+  "prompt_sha256": "706694d9edf6dab53f44d2790fa02707a087f2b804b6d09761efd02a0fac0b91"
+}

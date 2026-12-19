@@ -1,0 +1,10 @@
+{
+  "task_id": "C/word_export_pdf",
+  "app": "Word",
+  "items": [
+    "OUTCOME NOT VISIBLE: the PDF export of the notice document in the setc_work folder would need to be checked, for example that a file named notice exists as a PDF in that folder; the Word main window does not normally show this."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"OUTCOME NOT VISIBLE: the PDF export of the notice document in the setc_work folder would need to be checked, for example that a file named notice exists as a PDF in that folder; the Word main window does not normally show this.\"]}",
+  "prompt_sha256": "8fdddfb48a0df7832da7c50dce77b829a6922202e8f94910ab1b02d2dea4bbf3"
+}

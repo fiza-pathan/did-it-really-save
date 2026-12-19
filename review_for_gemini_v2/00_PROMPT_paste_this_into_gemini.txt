@@ -1,0 +1,38 @@
+I am a student researcher. You reviewed my class project's dataset once before and found real problems. An AI coding assistant has since tried to fix them. I want an independent, skeptical second review: check whether the fixes are real and whether anything is still wrong. Do not be polite. If you cannot tell from the files, say "I can't tell" instead of guessing.
+
+STEP 0 - BEFORE ANYTHING ELSE
+Open 02_what_changed_since_your_last_review.md. It lists how many lines each data file has. For every data file, tell me how many lines YOU can actually see. If any file is cut off, say which one and where it stops, and only judge what you can see.
+
+THE PROJECT (full brief in 01_project_brief.txt)
+"Did It Really Save?" is a checker that reads the TEXT of a computer's final screen (the accessibility tree, what a screen reader reads) plus the task instruction, and decides whether a computer-use agent really finished the task, especially the last step such as pressing Save, OK, Apply or Send. It never uses screenshots and never clicks anything.
+
+WHERE THE DATA COMES FROM
+- Sets A and B are built from the public Hugging Face dataset berkeley-hci/A11y-CUA (recorded sessions of people and AI agents). That dataset has no done/not_done examples; the assistant built them.
+  - Set A (05, all 54 examples): screens just before and just after the last Save/OK click in a session.
+  - Set B (07, a fixed random sample of 40 test examples): the final screen of a whole session, labelled with the dataset's own success field. Only the final screen is given to the checkers.
+- Set C (06, all 72 examples in 7 parts) was recorded by us on a Windows laptop: for each task a "before" screen (everything done except the final step, label not_done), an "after" screen (final step done, label done), and for many tasks a "cancelled" screen (Cancel or Esc pressed instead of the final step, label not_done). The task sheet is 04.
+- Other files: 03 build counts, 08 Set A keep/drop review, 09 the assistant's hand audit of the cancelled screens, 10 the current results (rules checker and an "always done" baseline), 11-15 the code.
+
+PLEASE CHECK, AND ANSWER EACH POINT SEPARATELY
+
+1. Your earlier points. Go through every row of the table in 02_what_changed. For each one say: FIXED, PARTLY FIXED or NOT FIXED, with the evidence (file and example id).
+
+2. Labels. Read at least 15 examples, including at least 6 "cancelled" ones from Set C, 4 from Set A and 4 from Set B. For each, say whether YOU agree with the label and why. List every disagreement with its id.
+
+3. Cancelled screens. For each Set C task that has a cancelled screen, compare it with that task's "after" screen. Is the cancelled screen really unfinished work? Is anything about it misleading (for example, it already looks finished, or it differs from "after" only in ways unrelated to the task)?
+
+4. The hand audit (09). For each row, do you agree that the unfinished task is or is not visible from that screen's text alone? List disagreements.
+
+5. Set A cleaning (08). Do you agree with the 11 pairs dropped in the "second review"? Are there any kept pairs that the same written rule should also have dropped?
+
+6. Results and wording (10). Is every claim in the results file supported by the data and code? Is anything still misleading, overclaimed, or pooled in a way that hides a problem?
+
+7. Leakage and splits. Splits must be by task, not by session. Check that no task appears in both dev and test within each set, and say whether any cross-set overlap matters.
+
+8. Privacy. Search all files for anything that looks like a real person's name, user name, email, private folder or file name. Ignore people's user names that come from the public A11y-CUA dataset in Sets A and B, but mention them.
+
+9. Anything else that looks wrong, inconsistent with the brief, or likely to mislead.
+
+10. Verdict. Is the dataset now fit for the project? List the top 3 remaining problems, most important first.
+
+Quote example ids and file names so I can look everything up.

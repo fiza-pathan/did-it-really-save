@@ -1,0 +1,12 @@
+{
+  "task_id": "C/ppt_footer_all",
+  "app": "PowerPoint",
+  "items": [
+    "The current slide's content shows a slide number text (a digit matching its position) in the footer/number placeholder area",
+    "The presentation title or window still refers to update, and the slide shows a slide number placeholder rather than an empty footer area",
+    "Navigating to another slide in the main window also shows a slide number on that slide"
+  ],
+  "plan_error": null,
+  "raw": "Slide numbers are normally visible on the slides after the task is done, but whether they show up in the screen reader's text depends on the view. In Normal view, the slide's number placeholder is usually exposed in the main window. The Header & Footer dialog is open only during the task, so no item should mention it.\n\nThe checklist should therefore describe the main window after the task:\n- The current slide shows its slide number in the slide area.\n- The thumbnail pane shows several slides, each with a number.\n\nThe thumbnails already have numbers beside them even without the setting, so that item would not prove anything. I'll leave it out and use items about the slide content instead.\n\n{\"items\": [\"The current slide's content shows a slide number text (a digit matching its position) in the footer/number placeholder area\", \"The presentation title or window still refers to update, and the slide shows a slide number placeholder rather than an empty footer area\", \"Navigating to another slide in the main window also shows a slide number on that slide\"]}",
+  "prompt_sha256": "afe63bdbd28a9a88fce51222b4dc3f879c16008978fab5c5fba6eba7b7155376"
+}

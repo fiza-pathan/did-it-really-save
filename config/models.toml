@@ -1,0 +1,69 @@
+# Language-model backends. Pick one with --backend <name> on the command line, or the
+# default below. Model names live only in this file, never in the code.
+
+default = "local_full"
+
+[local_full]
+# The model at the precision its weights were released in.
+type = "transformers"
+model = "Qwen/Qwen3.5-2B"
+dtype = "bfloat16"          # "bfloat16" (as released) or "float32" (larger, sometimes faster on a CPU)
+quantize_4bit = false
+max_new_tokens = 768
+
+[local_4bit]
+# The same model, compressed to 4 bits per weight with bitsandbytes (NF4).
+type = "transformers"
+model = "Qwen/Qwen3.5-2B"
+dtype = "bfloat16"          # precision used for the arithmetic between 4-bit weights
+quantize_4bit = true
+max_new_tokens = 768
+
+[local9b_full]
+# A larger model of the same family, with the same settings, so only the size changes.
+type = "transformers"
+model = "Qwen/Qwen3.5-9B"
+dtype = "bfloat16"
+quantize_4bit = false
+max_new_tokens = 768
+
+[local9b_4bit]
+# The 9B model compressed to 4 bits (NF4), small enough for a laptop GPU.
+type = "transformers"
+model = "Qwen/Qwen3.5-9B"
+dtype = "bfloat16"
+quantize_4bit = true
+max_new_tokens = 768
+
+# Hosted models for comparison. Each key is read from the environment variable named in
+# its section, never stored. The output limits count the models' hidden thinking tokens
+# too, so they are larger than for the local models (which do not think).
+
+[claude]
+# Current Claude models accept no temperature; thinking is left on (adaptive) at the
+# lowest effort, the same setting as the earlier claude-opus-5-5 practice run.
+type = "api"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+api_key_env = "ANTHROPIC_API_KEY"
+effort = "low"
+max_new_tokens = 8192
+
+[haiku]
+# The small Claude model, with the same settings as [claude] so only the model changes.
+type = "api"
+provider = "anthropic"
+model = "claude-haiku-5-5"
+api_key_env = "ANTHROPIC_API_KEY"
+effort = "low"
+max_new_tokens = 8192
+
+[gemini]
+# Gemini 3.6 and newer ignore temperature; thinking cannot be switched off on
+# gemini-3.8-flash, so the lowest level is used.
+type = "api"
+provider = "gemini"
+model = "gemini-3.8-flash"
+api_key_env = "GEMINI_API_KEY"
+thinking_level = "low"
+max_new_tokens = 4096

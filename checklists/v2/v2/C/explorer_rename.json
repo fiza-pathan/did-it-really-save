@@ -1,0 +1,11 @@
+{
+  "task_id": "C/explorer_rename",
+  "app": "File Explorer",
+  "items": [
+    "The file list in the setc_work folder shows an entry named groceries",
+    "The file list no longer shows an entry named shopping"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The file list in the setc_work folder shows an entry named groceries\", \"The file list no longer shows an entry named shopping\"]}",
+  "prompt_sha256": "44606f4c72d144fa2c53ab9406ab01e0bc961027cbfef17699d86e3a35cac4d8"
+}

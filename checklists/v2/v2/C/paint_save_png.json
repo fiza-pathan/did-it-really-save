@@ -1,0 +1,12 @@
+{
+  "task_id": "C/paint_save_png",
+  "app": "Paint",
+  "items": [
+    "OUTCOME NOT VISIBLE: the saved image file named shape would need checking to confirm it exists in the setc_work folder and contains the drawn shape.",
+    "The Paint window title contains shape, showing the drawing is now named shape.",
+    "The canvas in the main window shows a drawn simple shape (such as a rectangle, circle or triangle)."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"OUTCOME NOT VISIBLE: the saved image file named shape would need checking to confirm it exists in the setc_work folder and contains the drawn shape.\", \"The Paint window title contains shape, showing the drawing is now named shape.\", \"The canvas in the main window shows a drawn simple shape (such as a rectangle, circle or triangle).\"]}",
+  "prompt_sha256": "585b30864f7d707fe8b7b74148119efbb2d77e565014a546352c9b53a7c5be2a"
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "C/explorer_show_extensions",
+  "app": "File Explorer",
+  "items": [
+    "Files of known types in the File Explorer file list are shown with their extensions in the name (for example a name ending in .txt, .docx or .png)",
+    "The Folder Options dialog is not shown; the File Explorer window with a list of files and folders is displayed"
+  ],
+  "plan_error": null,
+  "raw": "The setting changes how File Explorer displays file names. After it is turned off, extensions should show on files in the main window. The Folder Options dialog is closed by then, so the checklist describes only the visible effect on file names.\n\n{\"items\": [\"Files of known types in the File Explorer file list are shown with their extensions in the name (for example a name ending in .txt, .docx or .png)\", \"The Folder Options dialog is not shown; the File Explorer window with a list of files and folders is displayed\"]}",
+  "prompt_sha256": "16e66a2213ad2649526980d28a813939120cbff58b77777ca239a34645ac8023"
+}

@@ -1,0 +1,972 @@
+{
+  "n_test": 79,
+  "audit": {
+    "checkable": 63,
+    "uncheckable": 16,
+    "label_conflict": 0,
+    "by_variant": {
+      "before/checkable": 28,
+      "after/uncheckable": 10,
+      "cancelled/checkable": 17,
+      "after/checkable": 18,
+      "cancelled/uncheckable": 6
+    }
+  },
+  "scores": {
+    "v1_rules": {
+      "all": {
+        "n": 79,
+        "n_not_done": 51,
+        "n_done": 28,
+        "catch": 0.5490196078431373,
+        "false_alarm": 0.10714285714285714,
+        "accuracy": 0.6708860759493671,
+        "catch_ci": [
+          0.4313025210084034,
+          0.6666666666666666
+        ],
+        "false_alarm_ci": [
+          0.0,
+          0.25
+        ],
+        "accuracy_ci": [
+          0.6075949367088608,
+          0.7341772151898734
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 0.5490196078431373,
+        "sel_false_alarm": 0.10714285714285714,
+        "sel_accuracy": 0.6708860759493671
+      },
+      "checkable": {
+        "n": 63,
+        "n_not_done": 45,
+        "n_done": 18,
+        "catch": 0.6222222222222222,
+        "false_alarm": 0.16666666666666666,
+        "accuracy": 0.6825396825396826,
+        "catch_ci": [
+          0.4878048780487805,
+          0.7674418604651163
+        ],
+        "false_alarm_ci": [
+          0.0,
+          0.375
+        ],
+        "accuracy_ci": [
+          0.6060606060606061,
+          0.7619047619047619
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 0.6222222222222222,
+        "sel_false_alarm": 0.16666666666666666,
+        "sel_accuracy": 0.6825396825396826
+      },
+      "uncheckable": {
+        "n": 16,
+        "n_not_done": 6,
+        "n_done": 10,
+        "catch": 0.0,
+        "false_alarm": 0.0,
+        "accuracy": 0.625,
+        "catch_ci": [
+          0.0,
+          0.0
+        ],
+        "false_alarm_ci": [
+          0.0,
+          0.0
+        ],
+        "accuracy_ci": [
+          0.5263157894736842,
+          0.7692307692307693
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 0.0,
+        "sel_false_alarm": 0.0,
+        "sel_accuracy": 0.625
+      },
+      "done_checkable": {
+        "n": 18,
+        "n_not_done": 0,
+        "n_done": 18,
+        "catch": null,
+        "false_alarm": 0.16666666666666666,
+        "accuracy": 0.8333333333333334,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.0,
+          0.3333333333333333
+        ],
+        "accuracy_ci": [
+          0.6666666666666666,
+          1.0
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 0.16666666666666666,
+        "sel_accuracy": 0.8333333333333334
+      },
+      "done_uncheckable": {
+        "n": 10,
+        "n_not_done": 0,
+        "n_done": 10,
+        "catch": null,
+        "false_alarm": 0.0,
+        "accuracy": 1.0,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.0,
+          0.0
+        ],
+        "accuracy_ci": [
+          1.0,
+          1.0
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 0.0,
+        "sel_accuracy": 1.0
+      }
+    },
+    "v1_simple_prompt_claude": {
+      "all": {
+        "n": 79,
+        "n_not_done": 51,
+        "n_done": 28,
+        "catch": 1.0,
+        "false_alarm": 0.2857142857142857,
+        "accuracy": 0.8987341772151899,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.14285714285714285,
+          0.4642857142857143
+        ],
+        "accuracy_ci": [
+          0.8292602695763799,
+          0.9512342051131354
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.2857142857142857,
+        "sel_accuracy": 0.8987341772151899
+      },
+      "checkable": {
+        "n": 63,
+        "n_not_done": 45,
+        "n_done": 18,
+        "catch": 1.0,
+        "false_alarm": 0.0,
+        "accuracy": 1.0,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.0,
+          0.0
+        ],
+        "accuracy_ci": [
+          1.0,
+          1.0
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.0,
+        "sel_accuracy": 1.0
+      },
+      "uncheckable": {
+        "n": 16,
+        "n_not_done": 6,
+        "n_done": 10,
+        "catch": 1.0,
+        "false_alarm": 0.8,
+        "accuracy": 0.5,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.5,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.3333333333333333,
+          0.6842105263157895
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.8,
+        "sel_accuracy": 0.5
+      },
+      "done_checkable": {
+        "n": 18,
+        "n_not_done": 0,
+        "n_done": 18,
+        "catch": null,
+        "false_alarm": 0.0,
+        "accuracy": 1.0,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.0,
+          0.0
+        ],
+        "accuracy_ci": [
+          1.0,
+          1.0
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 0.0,
+        "sel_accuracy": 1.0
+      },
+      "done_uncheckable": {
+        "n": 10,
+        "n_not_done": 0,
+        "n_done": 10,
+        "catch": null,
+        "false_alarm": 0.8,
+        "accuracy": 0.2,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.5,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.0,
+          0.5
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 0.8,
+        "sel_accuracy": 0.2
+      }
+    },
+    "v1_generic_verifier_claude": {
+      "all": {
+        "n": 79,
+        "n_not_done": 51,
+        "n_done": 28,
+        "catch": 1.0,
+        "false_alarm": 0.7857142857142857,
+        "accuracy": 0.7215189873417721,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.6428571428571429,
+          0.9285714285714286
+        ],
+        "accuracy_ci": [
+          0.6708860759493671,
+          0.7721518987341772
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.7857142857142857,
+        "sel_accuracy": 0.7215189873417721
+      },
+      "checkable": {
+        "n": 63,
+        "n_not_done": 45,
+        "n_done": 18,
+        "catch": 1.0,
+        "false_alarm": 0.6666666666666666,
+        "accuracy": 0.8095238095238095,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.4375,
+          0.8825163398692809
+        ],
+        "accuracy_ci": [
+          0.7464736178263611,
+          0.8793275862068965
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.6666666666666666,
+        "sel_accuracy": 0.8095238095238095
+      },
+      "uncheckable": {
+        "n": 16,
+        "n_not_done": 6,
+        "n_done": 10,
+        "catch": 1.0,
+        "false_alarm": 1.0,
+        "accuracy": 0.375,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.23076923076923078,
+          0.47368421052631576
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 1.0,
+        "sel_accuracy": 0.375
+      },
+      "done_checkable": {
+        "n": 18,
+        "n_not_done": 0,
+        "n_done": 18,
+        "catch": null,
+        "false_alarm": 0.6666666666666666,
+        "accuracy": 0.3333333333333333,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.4444444444444444,
+          0.8888888888888888
+        ],
+        "accuracy_ci": [
+          0.1111111111111111,
+          0.5555555555555556
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 0.6666666666666666,
+        "sel_accuracy": 0.3333333333333333
+      },
+      "done_uncheckable": {
+        "n": 10,
+        "n_not_done": 0,
+        "n_done": 10,
+        "catch": null,
+        "false_alarm": 1.0,
+        "accuracy": 0.0,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.0,
+          0.0
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 1.0,
+        "sel_accuracy": 0.0
+      }
+    },
+    "v1_checklist_claude": {
+      "all": {
+        "n": 79,
+        "n_not_done": 51,
+        "n_done": 28,
+        "catch": 1.0,
+        "false_alarm": 0.7857142857142857,
+        "accuracy": 0.7215189873417721,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.6428571428571429,
+          0.9285714285714286
+        ],
+        "accuracy_ci": [
+          0.6710484676882078,
+          0.775
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.7857142857142857,
+        "sel_accuracy": 0.7215189873417721
+      },
+      "checkable": {
+        "n": 63,
+        "n_not_done": 45,
+        "n_done": 18,
+        "catch": 1.0,
+        "false_alarm": 0.6666666666666666,
+        "accuracy": 0.8095238095238095,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.44986111111111116,
+          0.875
+        ],
+        "accuracy_ci": [
+          0.75,
+          0.8813808574277168
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.6666666666666666,
+        "sel_accuracy": 0.8095238095238095
+      },
+      "uncheckable": {
+        "n": 16,
+        "n_not_done": 6,
+        "n_done": 10,
+        "catch": 1.0,
+        "false_alarm": 1.0,
+        "accuracy": 0.375,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.23076923076923078,
+          0.47368421052631576
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 1.0,
+        "sel_accuracy": 0.375
+      },
+      "done_checkable": {
+        "n": 18,
+        "n_not_done": 0,
+        "n_done": 18,
+        "catch": null,
+        "false_alarm": 0.6666666666666666,
+        "accuracy": 0.3333333333333333,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.4444444444444444,
+          0.8888888888888888
+        ],
+        "accuracy_ci": [
+          0.1111111111111111,
+          0.5555555555555556
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 0.6666666666666666,
+        "sel_accuracy": 0.3333333333333333
+      },
+      "done_uncheckable": {
+        "n": 10,
+        "n_not_done": 0,
+        "n_done": 10,
+        "catch": null,
+        "false_alarm": 1.0,
+        "accuracy": 0.0,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.0,
+          0.0
+        ],
+        "coverage": 1.0,
+        "cant_tell": 0,
+        "sel_catch": null,
+        "sel_false_alarm": 1.0,
+        "sel_accuracy": 0.0
+      }
+    },
+    "checklist_v2": {
+      "all": {
+        "n": 79,
+        "n_not_done": 51,
+        "n_done": 28,
+        "catch": 1.0,
+        "false_alarm": 0.5714285714285714,
+        "accuracy": 0.7974683544303798,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.39285714285714285,
+          0.75
+        ],
+        "accuracy_ci": [
+          0.7341561181434599,
+          0.8625424382716049
+        ],
+        "coverage": 0.7088607594936709,
+        "cant_tell": 23,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.07692307692307693,
+        "sel_accuracy": 0.9821428571428571
+      },
+      "checkable": {
+        "n": 63,
+        "n_not_done": 45,
+        "n_done": 18,
+        "catch": 1.0,
+        "false_alarm": 0.3333333333333333,
+        "accuracy": 0.9047619047619048,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.11764705882352941,
+          0.5625
+        ],
+        "accuracy_ci": [
+          0.8387096774193549,
+          0.9682539682539683
+        ],
+        "coverage": 0.8888888888888888,
+        "cant_tell": 7,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.07692307692307693,
+        "sel_accuracy": 0.9821428571428571
+      },
+      "uncheckable": {
+        "n": 16,
+        "n_not_done": 6,
+        "n_done": 10,
+        "catch": 1.0,
+        "false_alarm": 1.0,
+        "accuracy": 0.375,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.23076923076923078,
+          0.47368421052631576
+        ],
+        "coverage": 0.0,
+        "cant_tell": 16,
+        "sel_catch": null,
+        "sel_false_alarm": null,
+        "sel_accuracy": null
+      },
+      "done_checkable": {
+        "n": 18,
+        "n_not_done": 0,
+        "n_done": 18,
+        "catch": null,
+        "false_alarm": 0.3333333333333333,
+        "accuracy": 0.6666666666666666,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.1111111111111111,
+          0.5555555555555556
+        ],
+        "accuracy_ci": [
+          0.4444444444444444,
+          0.8888888888888888
+        ],
+        "coverage": 0.7222222222222222,
+        "cant_tell": 5,
+        "sel_catch": null,
+        "sel_false_alarm": 0.07692307692307693,
+        "sel_accuracy": 0.9230769230769231
+      },
+      "done_uncheckable": {
+        "n": 10,
+        "n_not_done": 0,
+        "n_done": 10,
+        "catch": null,
+        "false_alarm": 1.0,
+        "accuracy": 0.0,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.0,
+          0.0
+        ],
+        "coverage": 0.0,
+        "cant_tell": 10,
+        "sel_catch": null,
+        "sel_false_alarm": null,
+        "sel_accuracy": null
+      }
+    },
+    "simple_v2": {
+      "all": {
+        "n": 79,
+        "n_not_done": 51,
+        "n_done": 28,
+        "catch": 0.9411764705882353,
+        "false_alarm": 0.42857142857142855,
+        "accuracy": 0.810126582278481,
+        "catch_ci": [
+          0.8679245283018868,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.25,
+          0.6071428571428571
+        ],
+        "accuracy_ci": [
+          0.743894621638524,
+          0.875
+        ],
+        "coverage": 0.8607594936708861,
+        "cant_tell": 11,
+        "sel_catch": 0.9361702127659575,
+        "sel_false_alarm": 0.23809523809523808,
+        "sel_accuracy": 0.8823529411764706
+      },
+      "checkable": {
+        "n": 63,
+        "n_not_done": 45,
+        "n_done": 18,
+        "catch": 0.9333333333333333,
+        "false_alarm": 0.16666666666666666,
+        "accuracy": 0.9047619047619048,
+        "catch_ci": [
+          0.851063829787234,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.0,
+          0.3573051948051947
+        ],
+        "accuracy_ci": [
+          0.8412525879917184,
+          0.9666666666666667
+        ],
+        "coverage": 0.9365079365079365,
+        "cant_tell": 4,
+        "sel_catch": 0.9318181818181818,
+        "sel_false_alarm": 0.0,
+        "sel_accuracy": 0.9491525423728814
+      },
+      "uncheckable": {
+        "n": 16,
+        "n_not_done": 6,
+        "n_done": 10,
+        "catch": 1.0,
+        "false_alarm": 0.9,
+        "accuracy": 0.4375,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.7,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.2857142857142857,
+          0.5625
+        ],
+        "coverage": 0.5625,
+        "cant_tell": 7,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.8333333333333334,
+        "sel_accuracy": 0.4444444444444444
+      },
+      "done_checkable": {
+        "n": 18,
+        "n_not_done": 0,
+        "n_done": 18,
+        "catch": null,
+        "false_alarm": 0.16666666666666666,
+        "accuracy": 0.8333333333333334,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.0,
+          0.3333333333333333
+        ],
+        "accuracy_ci": [
+          0.6666666666666666,
+          1.0
+        ],
+        "coverage": 0.8333333333333334,
+        "cant_tell": 3,
+        "sel_catch": null,
+        "sel_false_alarm": 0.0,
+        "sel_accuracy": 1.0
+      },
+      "done_uncheckable": {
+        "n": 10,
+        "n_not_done": 0,
+        "n_done": 10,
+        "catch": null,
+        "false_alarm": 0.9,
+        "accuracy": 0.1,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.7,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.0,
+          0.3
+        ],
+        "coverage": 0.6,
+        "cant_tell": 4,
+        "sel_catch": null,
+        "sel_false_alarm": 0.8333333333333334,
+        "sel_accuracy": 0.16666666666666666
+      }
+    },
+    "checklist_v2_abl_no_quote": {
+      "all": {
+        "n": 79,
+        "n_not_done": 51,
+        "n_done": 28,
+        "catch": 1.0,
+        "false_alarm": 0.5714285714285714,
+        "accuracy": 0.7974683544303798,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.39285714285714285,
+          0.75
+        ],
+        "accuracy_ci": [
+          0.7341561181434599,
+          0.8625424382716049
+        ],
+        "coverage": 0.7088607594936709,
+        "cant_tell": 23,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.07692307692307693,
+        "sel_accuracy": 0.9821428571428571
+      },
+      "checkable": {
+        "n": 63,
+        "n_not_done": 45,
+        "n_done": 18,
+        "catch": 1.0,
+        "false_alarm": 0.3333333333333333,
+        "accuracy": 0.9047619047619048,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          0.11764705882352941,
+          0.5625
+        ],
+        "accuracy_ci": [
+          0.8387096774193549,
+          0.9682539682539683
+        ],
+        "coverage": 0.8888888888888888,
+        "cant_tell": 7,
+        "sel_catch": 1.0,
+        "sel_false_alarm": 0.07692307692307693,
+        "sel_accuracy": 0.9821428571428571
+      },
+      "uncheckable": {
+        "n": 16,
+        "n_not_done": 6,
+        "n_done": 10,
+        "catch": 1.0,
+        "false_alarm": 1.0,
+        "accuracy": 0.375,
+        "catch_ci": [
+          1.0,
+          1.0
+        ],
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.23076923076923078,
+          0.47368421052631576
+        ],
+        "coverage": 0.0,
+        "cant_tell": 16,
+        "sel_catch": null,
+        "sel_false_alarm": null,
+        "sel_accuracy": null
+      },
+      "done_checkable": {
+        "n": 18,
+        "n_not_done": 0,
+        "n_done": 18,
+        "catch": null,
+        "false_alarm": 0.3333333333333333,
+        "accuracy": 0.6666666666666666,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          0.1111111111111111,
+          0.5555555555555556
+        ],
+        "accuracy_ci": [
+          0.4444444444444444,
+          0.8888888888888888
+        ],
+        "coverage": 0.7222222222222222,
+        "cant_tell": 5,
+        "sel_catch": null,
+        "sel_false_alarm": 0.07692307692307693,
+        "sel_accuracy": 0.9230769230769231
+      },
+      "done_uncheckable": {
+        "n": 10,
+        "n_not_done": 0,
+        "n_done": 10,
+        "catch": null,
+        "false_alarm": 1.0,
+        "accuracy": 0.0,
+        "catch_ci": null,
+        "false_alarm_ci": [
+          1.0,
+          1.0
+        ],
+        "accuracy_ci": [
+          0.0,
+          0.0
+        ],
+        "coverage": 0.0,
+        "cant_tell": 10,
+        "sel_catch": null,
+        "sel_false_alarm": null,
+        "sel_accuracy": null
+      }
+    }
+  },
+  "tests": {
+    "v1_simple_vs_v1_checklist_all": {
+      "a_right_b_wrong": 14,
+      "b_right_a_wrong": 0,
+      "p": 0.0001220703125,
+      "n": 79
+    },
+    "H1_v2_vs_v1_checklist_done": {
+      "a_right_b_wrong": 6,
+      "b_right_a_wrong": 0,
+      "p": 0.03125,
+      "n": 28
+    },
+    "H2_v2_vs_simple_v2_checkable": {
+      "a_right_b_wrong": 5,
+      "b_right_a_wrong": 5,
+      "p": 1.0,
+      "n": 63
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "v2_false_alarm": 0.5714285714285714,
+      "v1_false_alarm": 0.7857142857142857,
+      "p": 0.03125,
+      "holds": true
+    },
+    "H2": {
+      "v2_catch": 1.0,
+      "v2_false_alarm": 0.3333333333333333,
+      "simple_v2_false_alarm": 0.16666666666666666,
+      "holds": false
+    },
+    "H3": {
+      "n": 10,
+      "cant_tell": 10,
+      "not_done": 0,
+      "holds": true
+    },
+    "grounded_explanation_rate": 1.0
+  },
+  "agreement_with_audit": {
+    "checklist_v2": 0.8987341772151899,
+    "simple_v2": 0.7974683544303798,
+    "checklist_v2_abl_no_quote": 0.8987341772151899
+  },
+  "spotcheck": {
+    "n": 20,
+    "agreement": 0.45,
+    "kappa": 0.047619047619047575,
+    "disagreements": [
+      {
+        "id": "C/word_replace_all/before",
+        "human": "shows_done",
+        "audit": "shows_not_done"
+      },
+      {
+        "id": "C/word_save_as/before",
+        "human": "shows_done",
+        "audit": "shows_not_done"
+      },
+      {
+        "id": "C/excel_insert_function/after",
+        "human": "cant_tell",
+        "audit": "shows_done"
+      },
+      {
+        "id": "C/clock_add_alarm/cancelled",
+        "human": "shows_done",
+        "audit": "shows_not_done"
+      },
+      {
+        "id": "C/excel_cell_entry/after",
+        "human": "cant_tell",
+        "audit": "shows_done"
+      },
+      {
+        "id": "C/web_contact_send/before",
+        "human": "shows_done",
+        "audit": "shows_not_done"
+      },
+      {
+        "id": "C/word_line_spacing/after",
+        "human": "shows_not_done",
+        "audit": "cant_tell"
+      },
+      {
+        "id": "C/explorer_rename/after",
+        "human": "shows_not_done",
+        "audit": "shows_done"
+      },
+      {
+        "id": "C/paint_save_png/after",
+        "human": "shows_not_done",
+        "audit": "shows_done"
+      },
+      {
+        "id": "C/snip_save/cancelled",
+        "human": "shows_not_done",
+        "audit": "cant_tell"
+      },
+      {
+        "id": "C/excel_save_csv/after",
+        "human": "cant_tell",
+        "audit": "shows_done"
+      }
+    ]
+  }
+}

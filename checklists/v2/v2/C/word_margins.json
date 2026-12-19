@@ -1,0 +1,10 @@
+{
+  "task_id": "C/word_margins",
+  "app": "Word",
+  "items": [
+    "OUTCOME NOT VISIBLE: the page margins of the notice document (top, bottom, left and right) would need to be checked in Page Setup / Layout > Margins to confirm each is 2 cm"
+  ],
+  "plan_error": null,
+  "raw": "Setting page margins is a layout setting. In the main window it is not normally shown as text. The ruler may reflect it, but a screen reader text likely doesn't show margin values. So the result is not normally visible, and the checklist should use a single OUTCOME NOT VISIBLE item.\n\n{\"items\": [\"OUTCOME NOT VISIBLE: the page margins of the notice document (top, bottom, left and right) would need to be checked in Page Setup / Layout > Margins to confirm each is 2 cm\"]}",
+  "prompt_sha256": "19c0f0ca3f6d51dd55a352bc4af23f3a75ae3e38ffab580ec4933c4a67df68a9"
+}

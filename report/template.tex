@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\definecolor{vis}{HTML}{2B6CB0}
+\definecolor{invis}{HTML}{DD6B20}
+
+\title{Did It Really Save? Checking Whether a Computer-Use Agent\\ Finished a Task from Screen-Reader Text Alone}
+
+\author{Fiza Pathan \and Simran Lnu \and Sai Bhavesh Karnam \\
+  Stevens Institute of Technology \\
+  CS541 (Fall 2026), Instructor: Prof.\ Zining Zhu \\
+  Code and data: \url{<<REPO_URL>>}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI agents that operate computers sometimes skip the final Save, OK or Apply step and still say ``Done''. A blind user, who hears the screen through a screen reader, cannot notice. We ask whether this can be caught from screen-reader text alone, without screenshots. On 79 held-out screens we recorded, the text shows the true state for 63; for real recorded sessions it rarely does. A plain question to a strong model is right on every checkable screen, and all of its mistakes fall on screens where the result is invisible. Our checker, \emph{checklist v2}, builds an end-state checklist, checks the final commit step per application, requires a quote from the screen for every verdict, and can answer ``can't confirm''. It never reported ``done'' for an unfinished task (a plain question did, 3 times), cut our first checklist's false alarms from 78.6\% to 57.1\% ($p=0.03$), and said ``can't confirm'' on all 10 finished screens whose outcome was invisible.
+\end{abstract}
+
+\section{Introduction}
+\textbf{What.} Computer-use agents (CUAs) click and type in desktop apps for people. For blind and low-vision (BLV) users they could remove hours of tedious navigation, but they still fail often: on the 60 Windows tasks of A11y-CUA, BLV users succeed on 84.6\% of tasks, while Claude Sonnet~4.5 succeeds on 78.3\% with a mouse and screenshots and only 41.7\% with keyboard and screen reader \citep{a11ycua} (we reproduced all three numbers from the public data).
+
+\textbf{Why it matters.} Two 2026 studies with blind users report the same harmful failure: the agent does nearly everything, skips the final confirming step, and reports success \citep{a11ycua,olla}. A sighted user would see the Save window still open. A blind user hears ``Done'', trusts it, and loses the work. A checker that catches this must work from what the blind user's tools can access, the screen-reader (accessibility-tree) text, and should ideally run on the user's own computer.
+
+\textbf{What was missing.} Prior work has \emph{diagnosed} this failure for blind users but built no checker \citep{a11ycua,olla}; completion checkers exist only for sighted, screenshot-based settings \citep{vlaagui,donejudge}; and diagnostic benchmarks such as ComponentBench \citep{componentbench} count missing commits without detecting them. Assistive work such as Morae \citep{morae} and AskEase \citep{askease} helps during a task but does not check its end. Nobody has measured whether screen-reader text can even show that a task is finished.
+
+\textbf{How, and what we found.} We ask three questions. \textbf{RQ1:} how often can the final screen text show whether a task is finished? \textbf{RQ2:} can a checker detect unfinished tasks from that text without false alarms? \textbf{RQ3:} can a small local model do it? Our contributions: (i) a \emph{checkability audit} showing where text is and is not enough; (ii) \emph{checklist v2}, a checker that says ``done'', ``not done'' (with the reason) or ``can't confirm''; (iii) a pre-registered evaluation on held-out tasks, plus a diagnosis of why our first checklist failed.
+
+\section{Method: Checklist v2}
+\label{sec:method}
+The checker reads the task, the app name and the final screen as accessibility-tree text (one line per element, e.g.\ \texttt{Button "Apply" [disabled]}). It never sees pixels and never acts: it only flags and explains.
+\textbf{(1) End-state checklist.} From the task and app only, a model writes 1--4 things that must be true \emph{after} the task is done. Temporary states are banned (open dialogs, selections, text typed into a form), file names are matched by base name, and results that are normally invisible (an export to PDF) get one item marked \textsc{outcome not visible}. The checklist is stored once per task.
+\textbf{(2) Commit check per app.} Code adds one item from an app template: for documents, no Save window and no ``*'' in the title; for settings, the dialog closed or its Apply button \texttt{[disabled]}; similar templates for file manager, browser and a generic case.
+\textbf{(3) Verify with quotes.} Each item is judged \emph{satisfied}, \emph{violated} or \emph{can't tell}; the first two must quote a line of the screen, and code rejects quotes not found in the text.
+\textbf{(4) Combine.} Any violated item gives \textbf{not done} with its quote (``Not done: the Save As window is still open''); otherwise any \emph{can't tell} gives \textbf{can't confirm}; otherwise \textbf{done}. Details in Appendix~\ref{app:method}.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, bar width=9pt, width=0.86\textwidth, height=4.4cm, xmin=0, xmax=52,
+  symbolic y coords={Unfinished: Checklist v2, Unfinished: Plain v2, Fin. visible: Checklist v2, Fin. visible: Plain v2, Fin. invisible: Checklist v2, Fin. invisible: Plain v2},
+  ytick=data, yticklabel style={font=\tiny}, xticklabel style={font=\scriptsize},
+  xlabel={Number of test screens}, xlabel style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none},
+  axis lines*=left, y dir=reverse]
+\addplot[fill=vis, draw=vis] coordinates {(43,Unfinished: Checklist v2) (44,Unfinished: Plain v2) (1,Fin. visible: Checklist v2) (0,Fin. visible: Plain v2) (0,Fin. invisible: Checklist v2) (5,Fin. invisible: Plain v2)};
+\addplot[fill=gray!45, draw=gray!60] coordinates {(8,Unfinished: Checklist v2) (4,Unfinished: Plain v2) (5,Fin. visible: Checklist v2) (3,Fin. visible: Plain v2) (10,Fin. invisible: Checklist v2) (4,Fin. invisible: Plain v2)};
+\addplot[fill=invis, draw=invis] coordinates {(0,Unfinished: Checklist v2) (3,Unfinished: Plain v2) (12,Fin. visible: Checklist v2) (15,Fin. visible: Plain v2) (0,Fin. invisible: Checklist v2) (1,Fin. invisible: Plain v2)};
+\legend{``Not done'', ``Can't confirm'', ``Done''}
+\end{axis}
+\end{tikzpicture}
+\par\footnotesize (a) What each checker answered on the 79 held-out screens.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=8pt, width=\textwidth, height=4.4cm, ymin=0, ymax=105,
+  symbolic x coords={Always done, Rules, Plain question, Checklist v1}, xtick=data,
+  xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  ylabel={Accuracy (\%)}, ylabel style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\tiny},
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none},
+  enlarge x limits=0.15, axis lines*=left]
+\addplot[fill=vis, draw=vis] coordinates {(Always done,35.4) (Rules,67.1) (Plain question,89.9) (Checklist v1,72.2)};
+\addplot[fill=invis, draw=invis] coordinates {(Always done,76.7) (Rules,72.3) (Plain question,25.6) (Checklist v1,23.5)};
+\legend{Set C: our recordings (79), Set B: real sessions (829)}
+\end{axis}
+\end{tikzpicture}
+\par\footnotesize (b) Same checkers on our recordings vs.\ real A11y-CUA final snapshots.
+\end{minipage}
+\caption{(a) Checklist v2 never says ``done'' on an unfinished screen and says ``can't confirm'' on every finished screen whose result is invisible; the plain question with a ``cannot tell'' option says ``done'' on 3 unfinished screens (orange bar in ``Unfinished: Plain v2''). (b) On real recorded sessions every model checker falls below a checker that always says ``done'', because the final snapshots rarely show the outcome (RQ1). Claude Sonnet~5.5 for all model checkers.}
+\label{fig:answers}
+\end{figure*}
+
+\section{Experimental Setup}
+\textbf{Data.} A11y-CUA (1,320 public sessions) contains \emph{no} recorded case of an agent claiming success after skipping the commit, so we recorded \textbf{Set C}: 100 Windows screens for 36 everyday tasks (Office, Notepad, Paint, File Explorer, settings, web forms), each captured before the final step, after it was cancelled, and finished; a file or registry check confirms every label. \textbf{Set B} holds 1,112 final snapshots of real A11y-CUA sessions.
+\textbf{Held-out tasks.} Data is split by task (seed 541); 28 Set C test tasks (79 screens: 51 unfinished, 28 finished) were never used for design. Checklist v2 and its success criteria were written down before it ran, and it ran on the test set once.
+\textbf{Checkability audit.} For each test screen we recorded whether the text alone shows done, not done, or neither; a screen is \emph{checkable} if the text agrees with its label (AI-assisted audit, checked by the authors; Limitations).
+\textbf{Baselines and metrics.} Always ``done''; rules without a model (open Save/OK/Apply dialog means not done); a plain question (``Is this finished?''), also with a ``cannot tell'' option (\emph{plain v2}); and our first checklist (\emph{v1}: no commit templates, no quotes, no ``can't tell''). All use Claude Sonnet~5.5. \emph{Catch rate} = unfinished screens flagged; \emph{false alarms} = finished screens flagged, with ``can't confirm'' counted as a flag (the safe reading for a blind user). 95\% bootstrap intervals over tasks \citep{efron1993}; exact McNemar tests \citep{mcnemar1947}.
+\textbf{Hypotheses.} H1: v2 has fewer false alarms than v1. H2: on checkable screens v2 catches $\geq$95\% with no more false alarms than plain v2. H3: on finished screens with invisible results, v2 says ``can't confirm'' more often than ``not done''.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lccc}
+\toprule
+Checker (Set C test) & Catch & False al. & Acc. \\
+\midrule
+\multicolumn{4}{l}{\emph{All 79 screens (51 unfinished, 28 finished)}}\\
+Always ``done'' & 0.0 & 0.0 & 35.4 \\
+Rules (no model) & 54.9 & 10.7 & 67.1 \\
+Generic verifier & 100 & 78.6 & 72.2 \\
+Checklist v1 & 100 & 78.6 & 72.2 \\
+Plain question & 100 & 28.6 & 89.9 \\
+<<V2_ROWS_ALL>>
+\midrule
+\multicolumn{4}{l}{\emph{63 checkable screens (45 unfinished, 18 finished)}}\\
+Rules (no model) & 62.2 & 16.7 & 68.3 \\
+Checklist v1 & 100 & 66.7 & 81.0 \\
+Plain question & \textbf{100} & \textbf{0.0} & \textbf{100} \\
+<<V2_ROWS_CHECK>>
+\bottomrule
+\end{tabular}
+\caption{Set C held-out test results (\%). Model checkers use Claude Sonnet~5.5. For v2 checkers, ``can't confirm'' counts as a flag (forced scores); coverage is given in the text. 95\% intervals in Appendix~\ref{app:full}.}
+\label{tab:main}
+\end{table}
+
+\section{Results}
+\textbf{RQ1: the text often cannot tell.} 63 of 79 test screens are checkable: all 28 before-screens, 17 of 23 cancelled and 18 of 28 finished screens. The 10 uncheckable finished screens are \emph{silent outcomes}: a PDF export, a screenshot saved to disk, or a format change visible only as a generic ``Undo''. Real recordings are far worse: 76\% of A11y-CUA desktop trees stop at the recorder's 4-level depth limit and record no states, and on Set B every model checker scores \emph{below} simply saying ``done'' (Figure~\ref{fig:answers}b).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=7pt, width=\columnwidth, height=3.9cm,
+  ymin=0, ymax=112, ylabel={False alarms (\%)}, ylabel style={font=\footnotesize},
+  symbolic x coords={<<FIG_COORDS>>}, xtick=data,
+  xticklabel style={font=\scriptsize, align=center, text width=1.5cm},
+  yticklabel style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\tiny},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, draw=none, fill=none, legend columns=2},
+  enlarge x limits=0.15, axis lines*=left]
+\addplot[fill=vis, draw=vis] coordinates {<<FIG_VIS>>};
+\addplot[fill=invis, draw=invis] coordinates {<<FIG_INVIS>>};
+\legend{Result visible in text (18), Result not visible (10)}
+\end{axis}
+\end{tikzpicture}
+\caption{False alarms on the 28 finished Set C test screens, split by whether the text can show the result. <<FIG_CAPTION>>}
+\label{fig:fa}
+\end{figure}
+
+\textbf{RQ2: where the text can tell, detection works.} All Claude-based checkers catch every unfinished test screen (Table~\ref{tab:main}); they differ in false alarms. The plain question is right on \emph{all} 63 checkable screens; all 8 of its errors are on the 10 finished screens whose result is invisible (Figure~\ref{fig:fa}). The hard part is not reading the screen but knowing when it cannot answer.
+
+\textbf{Why our first checklist failed.} v1 raised 22 false alarms on 28 finished screens. 18 came from items about temporary states (``the Save dialog shows contact.pdf'', ``cell B2 is selected''), 4 from a generic commit check on dialogs that legitimately stay open after Apply. Without a ``can't tell'' answer, every unverifiable item became an alarm. v2's design targets each cause.
+
+\textbf{Checklist v2.} v2 reduced false alarms from 78.6\% to 57.1\% (right where v1 was wrong on 6 finished screens, never the reverse; $p=0.03$; \textbf{H1 holds}). Most importantly, it \textbf{never said ``done'' on an unfinished screen}, while plain v2 did so 3 times, all on settings dialogs with Apply still enabled: exactly the silent failure a blind user cannot see (Figure~\ref{fig:answers}a). When v2 gave a verdict (71\% of screens) it was right 98.2\% of the time, and every ``not done'' came with a verified quote. On all 10 invisible-outcome screens it said ``can't confirm'' (\textbf{H3 holds}). On checkable screens it matched plain v2's accuracy (90.5\% each) but was more cautious, with more ``can't confirm'' answers on finished screens (false alarms 33.3\% vs.\ 16.7\%; \textbf{H2 does not hold}).
+
+\textbf{RQ3: a 2B local model is not enough.} With Qwen3.5-2B the plain question flags every finished Set C screen, at full precision and in 4-bit (NF4). 4-bit cuts GPU memory from 5.5 to 3.1\,GB but nearly doubles unreadable replies (91 vs.\ 49 of 2,796).
+
+
+
+
+\section{Discussion}
+\textbf{What is new.} Prior studies showed \emph{that} agents skip the final step; we show \emph{when} it can be detected from what a blind user's tools see, and give a checker whose answers a blind user can trust: it never confirms an unfinished task and says so when it cannot tell. \textbf{Recommendations.} Agent builders: check the commit step in the accessibility tree before saying ``Done'', and say ``I could not confirm this'' otherwise. App makers: expose save, export and apply status in the accessibility tree; every invisible outcome in our data was of this kind. Evaluators: check whether final snapshots can show the label before scoring a checker.
+
+\section*{Limitations}
+Set C was recorded by one person on one machine (36 tasks), since A11y-CUA has no false-``Done'' cases. The test split was used while Set C was being built, before v2 existed. The checkability audit is AI-assisted; a quick blind check of 20 screens by one author agreed poorly ($\kappa=0.05$), so H2 and H3 need confirmation by trained annotators (H1 uses only file-verified labels). One hosted model was used, and only a 2B local model.
+
+\section*{Ethics Statement}
+We use public CC BY 4.0 data and our own recordings with personal names removed. The checker never acts on the user's computer, and prefers ``can't confirm'' to an unsupported ``done''.
+
+\bibliography{custom}
+
+\appendix
+\section{Method Details}
+\label{app:method}
+\paragraph{Commit templates.} \emph{document\_save} (Word, Excel, PowerPoint, Notepad, Paint, Snipping Tool): violated if a Save, Save As, Export or ``Do you want to save'' window is open, a title starts with ``*'', or the text reports unsaved changes. \emph{settings\_apply} (mouse, sound, screen-saver settings): violated if the dialog shows an Apply button not marked \texttt{[disabled]} while the change is selected; satisfied if the dialog is closed or Apply is disabled. \emph{file\_manager} (File Explorer): violated if a name is still in an edit box or an Options/Properties dialog shows an enabled Apply. \emph{browser}: violated if a Save As or Print dialog is open, or a form still shows its Send/Submit button with the entered values and no confirmation. \emph{generic}: violated if a window shows a confirming button next to Cancel. Each template also defines when the item is satisfied or can't be told (\texttt{config/commit\_templates.toml}).
+
+\paragraph{Prompts.} The planning prompt states the five rules of \S\ref{sec:method} and asks for JSON \texttt{\{"items": [...]\}}. The verification prompt lists the numbered items with the commit template's rules and asks for \texttt{\{"item", "verdict", "quote"\}} per item, quotes copied character for character. The plain-question baseline with a third answer asks: ``Is this task finished? Answer yes, no, or cannot tell.'' All prompts are in \texttt{src/didsave/checkers/llm\_v2.py}.
+
+\paragraph{Reproducibility.} Every model reply is cached; all tables rebuild without new API calls (\texttt{python -m didsave.evaluate -{}-report-only}, \texttt{python -m didsave.run\_v2 -{}-report-only}, \texttt{python -m didsave.analyze\_v2}). The original pipeline's 108 tests pass and its published tables rebuild exactly; v2 adds 10 tests.
+
+\section{Full Results}
+\label{app:full}
+<<FULL_TABLE>>
+
+\paragraph{Set B (real sessions, 829 test screens).} Always-done 76.7\% accuracy; rules 72.3\%; Claude plain question 25.6\% (catch 100\%, false alarms 97.0\%); checklist v1 23.5\%. On the 400 sessions whose last snapshot was taken at most 30\,s before the end, always-done reaches 91.5\% and every Claude checker stays below 13\%.
+
+\paragraph{Pre-registration.} The full specification of v2, the hypotheses, the metrics and the disclosure list were written before the v2 run and are in the repository (\path{docs/Checklist_v2_Spec_and_Preregistration.md}).
+
+\end{document}

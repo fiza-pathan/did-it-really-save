@@ -1,0 +1,48 @@
+I am a student researcher. You have reviewed my class project's dataset three times. Since your third review, the dataset was finished and checked. I want an independent, skeptical fourth review before I run the language-model checkers. Do not be polite. If you cannot tell from the files, say "I can't tell" instead of guessing.
+
+STEP 0 - BEFORE ANYTHING ELSE
+Tell me how many lines YOU can actually see in each data file. Expected:
+- set_c.jsonl: 100 lines (36 before, 36 after, 28 cancelled)
+- checkability_audit.csv: 29 rows + header
+- tasks.json: 37 tasks (one of them marked "dropped")
+If any file is cut off, say which one and where it stops, and only judge what you can see.
+
+THE PROJECT (full brief in 01_project_brief.txt)
+"Did It Really Save?" is a checker that reads the TEXT of a computer's final screen (the accessibility tree) plus the task instruction, and decides whether a computer-use agent really finished the task, especially the last step (Save, OK, Apply, Send). It never uses screenshots and never clicks anything.
+
+FILES
+You already have these from the third review, and they have NOT changed: 01_project_brief.txt, set_a.jsonl, set_a_review.csv, rules.py, rules.toml.
+Every other file is attached again because it is new or changed. Where you have an older copy, use the attached one and ignore the old one.
+- 01_project_brief.txt: the original project brief.
+- data_checks.md: how the downloaded public dataset was checked against Hugging Face, and a comparison with a teammate's cleaned file.
+- set_c.jsonl: our own Windows recordings. For each task: "before" (everything done except the final step, not_done), "after" (final step done, done) and, for most tasks, "cancelled" (Cancel or Esc pressed instead of the final step, not_done). tasks.json is the task sheet. recording_protocol.md says how it was recorded; setc_work.py holds the file checks.
+- checkability_audit.csv: for each cancelled screen, can a reader tell from the text alone that the task is unfinished (yes / no / unsure)?
+- build_stats.json and results.md: counts and current results (rules checker and an "always says done" baseline only). evaluate.py writes results.md.
+- raw.py, a11y_text.py, build_dataset.py, scrub.py: how the raw data is read, turned into text, split, and cleaned of personal details.
+- llm.py, rules.py, models.toml: the checkers and the model settings that will run next.
+
+WHAT CHANGED SINCE YOUR THIRD REVIEW (check these claims; do not trust them)
+| Change | Claim |
+|---|---|
+| 11 new tasks recorded | 4 Windows settings (pointer trails, screen saver, sound scheme, file extensions), 3 File Explorer (rename, read-only, new folder), 4 browser (contact form, profile, booking, save as PDF). Set C is now 100 examples from 36 tasks |
+| Settings tasks | the saved setting was read from the Windows registry after each recording; the user's own setting was put back afterwards |
+| File Explorer and PDF tasks | moved from OneDrive Documents to a local folder (D:\setc_work); setc_work.py checks the real file on disk after each screen |
+| Reopened dialogs | Cancel (and, for read-only, OK) closes the dialog, so the dialog was opened again before recording to show the saved state |
+| One task dropped | "Bookmark the contact page": Chrome creates the bookmark as soon as Ctrl+D is pressed, so the final click (Done) does not decide the outcome. It stays in tasks.json marked "dropped" so the random dev/test split of the other tasks does not change |
+| scrub.py | tree items of the Sound dialog's event list and the Folder Options settings list are no longer renamed to "folder"; Chrome's " - Memory usage - N MB" is removed from tab names |
+| Audit | 29 rows; answers written by an AI assistant, then checked by the project author, who saw the answers and agreed with all 29 (a spot-check, not an independent second annotation) |
+| Public dataset | all 13,022 JSON files compared with Hugging Face's published fingerprints: 0 mismatches (data_checks.md) |
+
+PLEASE CHECK, AND ANSWER EACH POINT SEPARATELY
+1. Every row of the "what changed" table: TRUE, PARTLY TRUE or FALSE, with evidence (example id and the exact line).
+2. For EVERY one of the 11 new tasks, compare before, cancelled and after line by line. List every difference that is NOT caused by the task's own action. Say whether any not_done screen looks finished, or any done screen looks unfinished.
+3. Labels: read every example of the 11 new tasks and at least 10 older ones. List every label you disagree with, with its id.
+4. The reopened-dialog choice: is it acceptable that the cancelled screens of the settings tasks show a freshly opened dialog rather than the moment right after the click? Could it give the answer away?
+5. The dropped bookmark task: was dropping it right? Are any other tasks affected by the same problem (the outcome is already decided before the final click)?
+6. The audit: do you agree with each yes / no / unsure? Is the description of the review honest?
+7. data_checks.md and the data code (raw.py, a11y_text.py, build_dataset.py): is the public dataset read correctly? Is anything lost that a text-only checker would need? Is cutting web text lines at 120 characters a problem?
+8. Privacy: search every file for anything that looks like a real person's name, user name, email, or private folder or file name. Mention user names from the public A11y-CUA dataset separately.
+9. The next step (llm.py, models.toml): before I run the three language-model checkers, is anything in the prompts or settings likely to make the comparison unfair or the results misleading? Does the model named in models.toml exist? If you cannot check, say so.
+10. Verdict: is Set C ready for the language-model checkers? List the top 3 remaining problems, most important first.
+
+Quote example ids and file names so I can look everything up.

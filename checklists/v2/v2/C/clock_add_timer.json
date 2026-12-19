@@ -1,0 +1,11 @@
+{
+  "task_id": "C/clock_add_timer",
+  "app": "Clock",
+  "items": [
+    "A timer entry labeled \"Tea\" appears in the timer list in the Clock app's main window",
+    "The Tea timer shows a duration of 15 minutes (e.g., 00:15:00 or 15:00)"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"A timer entry labeled \\\"Tea\\\" appears in the timer list in the Clock app's main window\", \"The Tea timer shows a duration of 15 minutes (e.g., 00:15:00 or 15:00)\"]}",
+  "prompt_sha256": "6641872f085a8557c6b67ba58c092ae3c6fe6aee1d20ad46e4d8ca835c1e1ac1"
+}

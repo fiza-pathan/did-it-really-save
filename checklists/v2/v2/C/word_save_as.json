@@ -1,0 +1,11 @@
+{
+  "task_id": "C/word_save_as",
+  "app": "Word",
+  "items": [
+    "The document body contains the sentence 'Meeting moved to Friday.'",
+    "The window title shows the document name 'notice'"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The document body contains the sentence 'Meeting moved to Friday.'\", \"The window title shows the document name 'notice'\"]}",
+  "prompt_sha256": "1ba6ce61c57e66fa11caafb1adb3cd0cbf6c8bfdec8411c7a0a44deafc4298aa"
+}

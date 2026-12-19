@@ -1,0 +1,10 @@
+{
+  "task_id": "C/word_line_spacing",
+  "app": "Word",
+  "items": [
+    "OUTCOME NOT VISIBLE: the paragraph in the document titled notice has its line spacing set to Double (2.0), which would need checking in the paragraph formatting settings, since the screen text does not normally show it."
+  ],
+  "plan_error": null,
+  "raw": "Line spacing is a formatting property that a screen reader's text of the final screen would not normally show. Word's document text does not reveal it, and the ribbon spacing control doesn't display the current value. So I treat the result as not visible and write the single \"OUTCOME NOT VISIBLE:\" item.\n\n{\"items\": [\"OUTCOME NOT VISIBLE: the paragraph in the document titled notice has its line spacing set to Double (2.0), which would need checking in the paragraph formatting settings, since the screen text does not normally show it.\"]}",
+  "prompt_sha256": "f6e2314e633b1b3b8c0833f3d3727847965cf830c96a7aa8c4a4cbc8bb02c76c"
+}

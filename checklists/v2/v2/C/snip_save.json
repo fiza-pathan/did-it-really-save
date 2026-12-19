@@ -1,0 +1,10 @@
+{
+  "task_id": "C/snip_save",
+  "app": "Snipping Tool",
+  "items": [
+    "OUTCOME NOT VISIBLE: A screenshot file with the base name desk exists in the Pictures folder, which the final Snipping Tool screen would not normally show."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"OUTCOME NOT VISIBLE: A screenshot file with the base name desk exists in the Pictures folder, which the final Snipping Tool screen would not normally show.\"]}",
+  "prompt_sha256": "ff39d2092c4743e50eae49d6a2258f443777d832d546ffd1bdc5dd57026ce0f3"
+}

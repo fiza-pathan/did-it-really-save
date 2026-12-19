@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "didsave"
+version = "0.1.0"
+description = "Did It Really Save? A text-only completion checker for computer-use agents."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "huggingface_hub==2.4.0",
+    "numpy==2.4.6",
+    "matplotlib==3.11.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+# local language models (Phase 3); on the DGX Spark torch comes from the CUDA 13.2 build
+models = ["torch==2.15.0", "transformers==5.23.0", "accelerate==1.16.0", "bitsandbytes==0.50.2"]
+capture = ["uiautomation==2.0.28", "comtypes==1.5.0"]
+# the hosted comparison models (Phase 3)
+api = ["google-genai==3.6.1", "anthropic==2.14.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# keep test scratch files inside the project folder instead of the system temp folder
+addopts = "--basetemp=.pytest_tmp"

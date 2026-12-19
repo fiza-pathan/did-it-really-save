@@ -1,0 +1,11 @@
+{
+  "task_id": "C/notepad_save_as",
+  "app": "Notepad",
+  "items": [
+    "The Notepad window title contains \"shopping\"",
+    "The main text area shows a list with at least two shopping items, one per line"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The Notepad window title contains \\\"shopping\\\"\", \"The main text area shows a list with at least two shopping items, one per line\"]}",
+  "prompt_sha256": "eab3864be64152784b6c065c9453e03356d45d4f5b1aae813ddd1efbb9a958cb"
+}

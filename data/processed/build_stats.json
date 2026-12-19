@@ -1,0 +1,217 @@
+{
+ "seed": 541,
+ "limit": null,
+ "counts": {
+  "sessions_read": 1320,
+  "trees_outside_session_window_ignored": 75,
+  "set_b_skipped_no_snapshots": 58,
+  "set_b_skipped_no_snapshots_not_done": 57,
+  "set_b_skipped_no_snapshots_done": 1,
+  "set_a_candidates_reviewed": 102,
+  "set_a_rejected_in_review": 75,
+  "set_a_pairs": 27,
+  "set_c_tasks_dropped": 1,
+  "set_c_pairs": 36,
+  "set_c_cancelled": 28,
+  "set_c_cancelled_dropped_same_text_as_after": 1,
+  "set_a_merged_duplicate_screens": 20,
+  "set_b_identical_screens_with_different_labels": 62,
+  "set_b_merged_duplicate_screens": 150
+ },
+ "dev_tasks": [
+  1,
+  10,
+  18,
+  21,
+  23,
+  25,
+  30,
+  32,
+  39,
+  41,
+  46,
+  5,
+  51,
+  55,
+  59
+ ],
+ "test_tasks": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  19,
+  2,
+  20,
+  22,
+  24,
+  26,
+  27,
+  28,
+  29,
+  3,
+  31,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  4,
+  40,
+  42,
+  43,
+  44,
+  45,
+  47,
+  48,
+  49,
+  50,
+  52,
+  53,
+  54,
+  56,
+  57,
+  58,
+  6,
+  60,
+  7,
+  8,
+  9
+ ],
+ "set_a": {
+  "examples": 34,
+  "by_label": {
+   "not_done": 11,
+   "done": 23
+  },
+  "by_split": {
+   "test": 24,
+   "dev": 10
+  },
+  "by_origin": {
+   "constructed": 34
+  },
+  "by_group": {
+   "BLVU": 16,
+   "SU": 18
+  },
+  "by_label_source": {
+   "None": 34
+  },
+  "by_split_and_label": {
+   "test/not_done": 8,
+   "test/done": 16,
+   "dev/not_done": 3,
+   "dev/done": 7
+  },
+  "by_origin_and_label": {
+   "constructed/not_done": 11,
+   "constructed/done": 23
+  },
+  "distinct_tasks": 8,
+  "distinct_tasks_by_split": {
+   "dev": 2,
+   "test": 6
+  },
+  "a11y_chars": {
+   "min": 178,
+   "median": 731,
+   "p90": 1432,
+   "max": 41804
+  }
+ },
+ "set_b": {
+  "examples": 1112,
+  "by_label": {
+   "done": 835,
+   "not_done": 277
+  },
+  "by_split": {
+   "dev": 283,
+   "test": 829
+  },
+  "by_origin": {
+   "real_human": 825,
+   "real_agent": 287
+  },
+  "by_group": {
+   "BLVU": 440,
+   "Claude-Sonnet-4.5": 165,
+   "Qwen3-VL-32B-Instruct": 122,
+   "SU": 385
+  },
+  "by_label_source": {
+   "self_reported": 825,
+   "manual_verification": 221,
+   "blanket_unsuccessful": 66
+  },
+  "by_split_and_label": {
+   "dev/done": 199,
+   "test/not_done": 193,
+   "test/done": 636,
+   "dev/not_done": 84
+  },
+  "by_origin_and_label": {
+   "real_human/done": 752,
+   "real_human/not_done": 73,
+   "real_agent/done": 83,
+   "real_agent/not_done": 204
+  },
+  "distinct_tasks": 60,
+  "distinct_tasks_by_split": {
+   "dev": 15,
+   "test": 45
+  },
+  "a11y_chars": {
+   "min": 183,
+   "median": 4921,
+   "p90": 52005,
+   "max": 616216
+  }
+ },
+ "set_c": {
+  "examples": 100,
+  "by_label": {
+   "not_done": 64,
+   "done": 36
+  },
+  "by_split": {
+   "test": 79,
+   "dev": 21
+  },
+  "by_origin": {
+   "recorded": 100
+  },
+  "by_group": {
+   "recorded": 100
+  },
+  "by_label_source": {
+   "None": 100
+  },
+  "by_split_and_label": {
+   "test/not_done": 51,
+   "test/done": 28,
+   "dev/not_done": 13,
+   "dev/done": 8
+  },
+  "by_origin_and_label": {
+   "recorded/not_done": 64,
+   "recorded/done": 36
+  },
+  "distinct_tasks": 36,
+  "distinct_tasks_by_split": {
+   "dev": 8,
+   "test": 28
+  },
+  "a11y_chars": {
+   "min": 945,
+   "median": 7190,
+   "p90": 18895,
+   "max": 78856
+  }
+ }
+}

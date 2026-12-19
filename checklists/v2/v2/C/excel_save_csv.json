@@ -1,0 +1,12 @@
+{
+  "task_id": "C/excel_save_csv",
+  "app": "Excel",
+  "items": [
+    "The worksheet shows a header cell with the text \"Name\" in the first column and a header cell with the text \"Score\" in the second column of the top row.",
+    "Below the headers, two rows contain data: each has a name in the Name column and a value in the Score column.",
+    "The title bar or window title contains \"scores\"."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The worksheet shows a header cell with the text \\\"Name\\\" in the first column and a header cell with the text \\\"Score\\\" in the second column of the top row.\", \"Below the headers, two rows contain data: each has a name in the Name column and a value in the Score column.\", \"The title bar or window title contains \\\"scores\\\".\"]}",
+  "prompt_sha256": "701d74b3792e815708f222c8efd6c3587bf1bf4b7fba7c6e7c0496fa0e3851c7"
+}

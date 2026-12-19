@@ -1,0 +1,49 @@
+# Per-app commit templates for checklist_v2 (spec: docs/Checklist_v2_Spec_and_Preregistration.md, section 4).
+# The code appends exactly one commit item to every checklist, taken from the template of the task's app.
+# Written from general Windows UI behaviour and dev screens only (screensaver_wait is the dev example of a
+# settings dialog that stays open after Apply).
+
+[apps]
+Word = "document_save"
+Excel = "document_save"
+PowerPoint = "document_save"
+Notepad = "document_save"
+Paint = "document_save"
+"Snipping Tool" = "document_save"
+"File Explorer" = "file_manager"
+Browser = "browser"
+"Mouse settings" = "settings_apply"
+"Screen saver" = "settings_apply"
+"Sound settings" = "settings_apply"
+Chrome = "browser"
+Edge = "browser"
+
+[templates.document_save]
+item = "COMMIT: nothing in the app is waiting to be saved or confirmed"
+violated = "a Save, Save As, Export or 'Do you want to save' window is open; or a window title starts with '*'; or the text says there are unsaved changes"
+satisfied = "the app's main window is in the text and none of the violated signs are present"
+cant_tell = "the app's main window is not in the text, or the text was cut where it would be"
+
+[templates.settings_apply]
+item = "COMMIT: the setting change has been applied, not just selected"
+violated = "the settings dialog is open with an Apply button that is NOT marked [disabled] while the change is selected"
+satisfied = "the settings dialog is closed, or it is open and its Apply button is marked [disabled] (the change was already applied)"
+cant_tell = "the dialog is open but the text records no states, so it is unknown whether Apply is enabled"
+
+[templates.file_manager]
+item = "COMMIT: no rename, property or option change is still waiting to be confirmed"
+violated = "a name is still in an edit box; or a Properties or Options dialog is open with an Apply button NOT marked [disabled]; or a confirmation dialog is waiting"
+satisfied = "the folder view is in the text with no edit box or waiting dialog; or an open Options/Properties dialog shows Apply marked [disabled]"
+cant_tell = "the folder view and the dialog are both missing from the text"
+
+[templates.browser]
+item = "COMMIT: no form, save or print step in the browser is still waiting"
+violated = "a Save As or Print dialog is open; or a form still shows its Submit/Send/Save button together with the entered values and no confirmation message"
+satisfied = "a confirmation or success message is shown; or no dialog is open and no filled-in form is waiting"
+cant_tell = "the page is not in the text"
+
+[templates.generic]
+item = "COMMIT: no dialog is left waiting for a final confirmation"
+violated = "a window has a confirming button (Save, OK, Apply, Send, Submit, Yes, Done) next to a Cancel button"
+satisfied = "the app's window is in the text with no such waiting dialog"
+cant_tell = "the app's window is not in the text"

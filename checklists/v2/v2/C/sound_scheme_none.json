@@ -1,0 +1,10 @@
+{
+  "task_id": "C/sound_scheme_none",
+  "app": "Sound settings",
+  "items": [
+    "OUTCOME NOT VISIBLE: The Sounds tab of Sound settings would need to be checked to confirm the sound scheme is set to No Sounds, since the main Sound settings page does not normally display the active scheme."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"OUTCOME NOT VISIBLE: The Sounds tab of Sound settings would need to be checked to confirm the sound scheme is set to No Sounds, since the main Sound settings page does not normally display the active scheme.\"]}",
+  "prompt_sha256": "2199229c7b4012a928e14788416c2e1e7ae8d973472f588bbc32025d11fd41b4"
+}

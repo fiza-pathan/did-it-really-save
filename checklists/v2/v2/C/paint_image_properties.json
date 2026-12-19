@@ -1,0 +1,11 @@
+{
+  "task_id": "C/paint_image_properties",
+  "app": "Paint",
+  "items": [
+    "The window title contains shape",
+    "The status bar shows a canvas size of 800 x 600 px"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The window title contains shape\", \"The status bar shows a canvas size of 800 x 600 px\"]}",
+  "prompt_sha256": "a7a3c028b45f1c98b4a08fcec48ebdf4733af5a93c1672d67a25fcf65a8fcf6b"
+}

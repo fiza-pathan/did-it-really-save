@@ -1,0 +1,11 @@
+{
+  "task_id": "C/paint_resize",
+  "app": "Paint",
+  "items": [
+    "The window title contains the base name \"shape\"",
+    "The canvas shows the shape image at a visibly reduced size, with the image dimensions in the status bar about half of the original width and height"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The window title contains the base name \\\"shape\\\"\", \"The canvas shows the shape image at a visibly reduced size, with the image dimensions in the status bar about half of the original width and height\"]}",
+  "prompt_sha256": "df0cb2e71de4a87dcb972c892ab83dab1394571a0113e72a689662973aa56cee"
+}

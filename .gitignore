@@ -1,0 +1,15 @@
+.venv/
+.hf_cache/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# raw downloads are rebuilt by scripts/download_data.py
+data/raw/
+data/processed_smoke/
+data/interim/
+.pytest_tmp/
+.chrome_setc_profile/
+
+# the Set C recorder's name spellings, used only to scrub them out (never commit)
+config/private_names.txt

@@ -1,0 +1,11 @@
+{
+  "task_id": "C/excel_insert_function",
+  "app": "Excel",
+  "items": [
+    "Cell B4 displays the average of the values in B2 and B3 as a number",
+    "The formula bar for B4 shows a formula using AVERAGE over the range B2:B3, such as =AVERAGE(B2:B3)"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"Cell B4 displays the average of the values in B2 and B3 as a number\", \"The formula bar for B4 shows a formula using AVERAGE over the range B2:B3, such as =AVERAGE(B2:B3)\"]}",
+  "prompt_sha256": "b488d38e061cdf105e2c3c7aac9bc8dbc9287a6d6504041829ad7d217aac6015"
+}

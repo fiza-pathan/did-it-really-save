@@ -1,0 +1,12 @@
+{
+  "task_id": "C/word_insert_table",
+  "app": "Word",
+  "items": [
+    "The document window title contains \"notice\"",
+    "A table is present in the document body, located after the existing text at the end of the document",
+    "The table has 3 rows and 4 columns, which appear as 3 rows each with 4 cells"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The document window title contains \\\"notice\\\"\", \"A table is present in the document body, located after the existing text at the end of the document\", \"The table has 3 rows and 4 columns, which appear as 3 rows each with 4 cells\"]}",
+  "prompt_sha256": "c1c2a3c149b458d169cc5a0ef7964917aa2081893e9af634069a86ad5c1b69c6"
+}

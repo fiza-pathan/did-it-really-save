@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a table - Test page</title>
+<style>
+body { font-family: sans-serif; max-width: 32rem; margin: 2rem auto; }
+label { display: block; margin-top: 1rem; }
+select { padding: .4rem; }
+button { margin-top: 1rem; padding: .5rem 1rem; }
+</style>
+</head>
+<body>
+<h1>Book a table</h1>
+<p>This page runs only on your computer. Nothing is sent anywhere.</p>
+<form id="choose">
+  <label for="people">Number of people</label>
+  <select id="people"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+  <label for="time">Time</label>
+  <select id="time"><option>18:00</option><option>19:00</option><option>20:00</option></select>
+  <button type="submit">Review booking</button>
+</form>
+<div id="review" hidden>
+  <h2>Review your booking</h2>
+  <p id="summary"></p>
+  <p>Your table is not booked until you confirm.</p>
+  <button id="confirm" type="button">Confirm booking</button>
+  <button id="back" type="button">Change details</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script>
+var choose = document.getElementById("choose"), review = document.getElementById("review");
+choose.addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("summary").textContent =
+    "Table for " + document.getElementById("people").value + " at " + document.getElementById("time").value + ".";
+  choose.hidden = true; review.hidden = false;
+});
+document.getElementById("back").addEventListener("click", function () {
+  review.hidden = true; choose.hidden = false;
+});
+document.getElementById("confirm").addEventListener("click", function () {
+  review.hidden = true;
+  document.getElementById("status").textContent =
+    "Booking confirmed. " + document.getElementById("summary").textContent;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "task_id": "C/mouse_pointer_trails",
+  "app": "Mouse settings",
+  "items": [
+    "The \"Display pointer trails\" checkbox is shown as checked (on)",
+    "The pointer trail length slider is shown as enabled, not greyed out"
+  ],
+  "plan_error": null,
+  "raw": "Pointer trails is a setting in the Mouse settings window (classic Mouse Properties, Pointer Options tab, \"Display pointer trails\" checkbox). After the task, the main window should show the box checked. The setting is visible on screen, so no OUTCOME NOT VISIBLE item is needed.\n\n{\"items\": [\"The \\\"Display pointer trails\\\" checkbox is shown as checked (on)\", \"The pointer trail length slider is shown as enabled, not greyed out\"]}",
+  "prompt_sha256": "b9587b8ce5f12325bdc0811f90e85f7a1c77fd4bde8b2cb9eaece5dc29337f6d"
+}

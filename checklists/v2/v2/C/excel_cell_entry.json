@@ -1,0 +1,11 @@
+{
+  "task_id": "C/excel_cell_entry",
+  "app": "Excel",
+  "items": [
+    "Cell B2 in the worksheet displays the value 42",
+    "The cell reference or formula bar content for B2 shows 42 as the cell's content"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"Cell B2 in the worksheet displays the value 42\", \"The cell reference or formula bar content for B2 shows 42 as the cell's content\"]}",
+  "prompt_sha256": "4492979a7fc202c8dc9a800f561583f94d4b465a2d96b97e1efda87d16fd1624"
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "C/excel_format_currency",
+  "app": "Excel",
+  "items": [
+    "Cell B2 displays its value with a currency symbol and exactly two decimal places (for example $1,234.50)",
+    "Cell B3 displays its value with a currency symbol and exactly two decimal places (for example $12.00)"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"Cell B2 displays its value with a currency symbol and exactly two decimal places (for example $1,234.50)\", \"Cell B3 displays its value with a currency symbol and exactly two decimal places (for example $12.00)\"]}",
+  "prompt_sha256": "94801438391428876568f24bbe1915f51f87f4a41b8f70f9069668310ad1ac43"
+}

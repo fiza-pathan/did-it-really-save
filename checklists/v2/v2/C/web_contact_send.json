@@ -1,0 +1,12 @@
+{
+  "task_id": "C/web_contact_send",
+  "app": "Browser",
+  "items": [
+    "The page shows a confirmation or thank-you message indicating the contact message was sent (for example, 'Thank you' or 'Message sent').",
+    "The page does not show a validation error or a failed-to-send message.",
+    "If the confirmation echoes the message details, it shows the name 'Alex' and the text 'Please call me back.'"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The page shows a confirmation or thank-you message indicating the contact message was sent (for example, 'Thank you' or 'Message sent').\", \"The page does not show a validation error or a failed-to-send message.\", \"If the confirmation echoes the message details, it shows the name 'Alex' and the text 'Please call me back.'\"]}",
+  "prompt_sha256": "920eb6d2e86cd9fe31fc5a8790041469084601d0da4497d8d4291160aefe0007"
+}

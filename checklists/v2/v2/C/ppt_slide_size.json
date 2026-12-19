@@ -1,0 +1,11 @@
+{
+  "task_id": "C/ppt_slide_size",
+  "app": "PowerPoint",
+  "items": [
+    "The slide canvas in the main window is taller than it is wide (portrait proportions).",
+    "The slide thumbnail in the left pane is shown in portrait (vertical) proportions."
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The slide canvas in the main window is taller than it is wide (portrait proportions).\", \"The slide thumbnail in the left pane is shown in portrait (vertical) proportions.\"]}",
+  "prompt_sha256": "50f0ece10eb3abbc9abfc466246f13c90a39ba0aedf80a46989e58a4c168b4d7"
+}

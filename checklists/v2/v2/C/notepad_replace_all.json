@@ -1,0 +1,12 @@
+{
+  "task_id": "C/notepad_replace_all",
+  "app": "Notepad",
+  "items": [
+    "The window title contains shopping",
+    "The text content contains 'oat milk' where 'milk' appeared before",
+    "No standalone 'milk' remains in the text that is not preceded by 'oat '"
+  ],
+  "plan_error": null,
+  "raw": "{\"items\": [\"The window title contains shopping\", \"The text content contains 'oat milk' where 'milk' appeared before\", \"No standalone 'milk' remains in the text that is not preceded by 'oat '\"]}",
+  "prompt_sha256": "2f121e1d27b2e04ac01e0232b63daba37e3df52c0f8e8da266ad6ce691123aff"
+}
