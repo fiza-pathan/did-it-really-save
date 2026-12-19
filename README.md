@@ -53,7 +53,6 @@ results/v2/             v2 predictions, cached replies, summary, charts
 docs/                   pre-registration, plan, gap analysis, annotation guide, original README
 report/                 final report (LaTeX + PDF)
 tests/                  118 tests
-WORKLOG.md              every step of the final phase
 ```
 
 ## Reproduce
